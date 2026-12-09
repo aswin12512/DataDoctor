@@ -90,7 +90,10 @@ def kpi_row(items):
 
 
 def show_df(df, height=None):
-    st.dataframe(df, width="stretch", hide_index=True, height=height)
+    kwargs = {"width": "stretch", "hide_index": True}
+    if height is not None:
+        kwargs["height"] = height
+    st.dataframe(df, **kwargs)
 
 
 def show_fig(fig, key=None):
